@@ -179,4 +179,32 @@ public class ReadFiles {
      * Tools:   hasNext(), next(), nextInt(), building a new list with add(obj)
      */
 
+     public static ArrayList<String> passing(String fileName, int cutOff) throws IOException{
+        Scanner s = new Scanner(new File(fileName));
+        ArrayList<String> nameList = new ArrayList<>();
+        while(s.hasNext()){
+            if(s.nextInt() >= cutOff){
+                nameList.add(s.next());
+            }
+        }
+        s.close();
+        return nameList;
+     }
+
+     // Scanner Challenge Solution (Joel Rato & Rudransh Midella)
+     public static double receiptTotal(String fileName) throws IOException{
+        Scanner s = new Scanner(new File(fileName));
+        ArrayList<String> nameList = new ArrayList<>();
+        double total = 0;
+        double itemPrice;
+        String item;
+        while(s.hasNext()){
+            item = s.next();
+            itemPrice = s.nextDouble() * s.nextInt();
+            System.out.println(item + ": $" + itemPrice);
+            total += itemPrice;
+        }
+        return total;
+     }
+
 }
